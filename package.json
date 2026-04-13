@@ -5,7 +5,9 @@
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
-    "dev": "nodemon server/index.js"
+    "dev": "nodemon server/index.js",
+    "build": "node scripts/build.js",
+    "build:netlify": "npm run build"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORCA — Sobre Nós</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/pages/sobre.css">
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="topbar__inner">
+    <span class="topbar__left">Observatório de Reflexão, Crítica e Análise · FECAP</span>
+    <div class="topbar__right">
+      <div class="topbar__social">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter / X">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+      <div class="topbar__divider"></div>
+      <a href="/login" class="topbar__login">Área de Membros</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar" id="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo">
+      <span class="navbar__logo-text">ORCA</span>
+      <span class="navbar__logo-sub">Observatório de<br>Reflexão, Crítica e Análise</span>
+    </a>
+    <nav class="navbar__nav" aria-label="Navegação principal">
+      <a href="/" class="navbar__link">Home</a>
+      <div class="navbar__item">
+        <a href="/publicacoes.html" class="navbar__link">
+          Publicações
+          <svg class="navbar__dropdown-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg>
+        </a>
+        <div class="navbar__dropdown" role="menu">
+          <div class="navbar__dropdown-title">Por Área Temática</div>
+          <a href="/publicacoes.html?area=economia-financas">Economia e Finanças</a>
+          <a href="/publicacoes.html?area=economia-internacional">Economia Internacional e Relações Exteriores</a>
+          <a href="/publicacoes.html?area=saude-publica">Saúde Pública</a>
+          <a href="/publicacoes.html?area=trabalho-emprego">Trabalho e Emprego</a>
+          <a href="/publicacoes.html?area=politica-administracao">Política, Administração Pública e Transparência</a>
+          <a href="/publicacoes.html?area=infraestrutura-tecnologia">Infraestrutura, Transportes e Tecnologia</a>
+          <a href="/publicacoes.html?area=sociedade-consumo">Sociedade, Consumo e Inovação</a>
+        </div>
+      </div>
+      <a href="/membros.html" class="navbar__link">Membros</a>
+      <a href="/sobre-nos.html" class="navbar__link active">Sobre Nós</a>
+    </nav>
+    <button class="navbar__toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== MOBILE MENU ===================== -->
+<nav class="navbar__mobile" aria-label="Navegação mobile">
+  <a href="/" class="navbar__mobile-link">Home</a>
+  <a href="/publicacoes.html" class="navbar__mobile-link" data-dropdown>
+    Publicações
+    <svg class="navbar__mobile-arrow" style="width:16px;height:16px;transition:transform 200ms;" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg>
+  </a>
+  <div class="navbar__mobile-sub">
+    <a href="/publicacoes.html?area=economia-financas">Economia e Finanças</a>
+    <a href="/publicacoes.html?area=economia-internacional">Economia Internacional</a>
+    <a href="/publicacoes.html?area=saude-publica">Saúde Pública</a>
+    <a href="/publicacoes.html?area=trabalho-emprego">Trabalho e Emprego</a>
+    <a href="/publicacoes.html?area=politica-administracao">Política e Administração</a>
+    <a href="/publicacoes.html?area=infraestrutura-tecnologia">Infraestrutura e Tecnologia</a>
+    <a href="/publicacoes.html?area=sociedade-consumo">Sociedade e Consumo</a>
+  </div>
+  <a href="/membros.html" class="navbar__mobile-link">Membros</a>
+  <a href="/sobre-nos.html" class="navbar__mobile-link active">Sobre Nós</a>
+  <a href="/login" class="btn btn--primary navbar__mobile-login">Área de Membros</a>
+</nav>
+
+<!-- ===================== MAIN ===================== -->
+<main>
+
+  <!-- ── Hero ── -->
+  <section class="sobre-hero">
+    <div class="sobre-hero__inner container">
+      <p class="sobre-hero__eyebrow">Sobre Nós</p>
+      <h1 class="sobre-hero__title">Observatório de<br>Reflexão, Crítica<br>e Análise</h1>
+      <p class="sobre-hero__sub">Uma organização estudantil da FECAP dedicada à produção de conhecimento analítico rigoroso sobre temas relevantes para a sociedade.</p>
+    </div>
+    <div class="sobre-hero__scroll-hint" aria-hidden="true">↓</div>
+  </section>
+
+  <!-- ── Origem ── -->
+  <section class="sobre-section section" id="origem">
+    <div class="container sobre-prose-layout">
+      <div class="sobre-prose-layout__label">
+        <span class="sobre-section-tag">Origem</span>
+      </div>
+      <div class="sobre-prose-layout__content">
+        <p>O Observatório de Reflexão, Crítica e Análise surgiu no final de 2025 com o objetivo de ser uma organização estudantil da FECAP que reunisse alunos interessados em explorar temas de interesse pessoal utilizando abordagens quantitativas.</p>
+        <p>A escolha pela ênfase em análise quantitativa se deu pela percepção de que há diversas bases de dados disponíveis que ainda não esgotaram as possibilidades de descobertas sobre as nuances de diversos aspectos da vida em sociedade — seja em São Paulo, no Brasil ou mundialmente.</p>
+        <p>Com perguntas bem formuladas e metodologias adequadas, surgiriam produções visuais, textuais e audiovisuais oferecendo resoluções concretas sobre os temas explorados, gerando ganho de conhecimento para os membros e material de interesse acadêmico para a comunidade científica.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Divisor decorativo ── -->
+  <div class="sobre-divisor container"><span></span></div>
+
+  <!-- ── Filosofia ── -->
+  <section class="sobre-section section" id="filosofia">
+    <div class="container sobre-prose-layout">
+      <div class="sobre-prose-layout__label">
+        <span class="sobre-section-tag">Filosofia</span>
+      </div>
+      <div class="sobre-prose-layout__content">
+        <p>Todos os dias saímos de casa, vemos as notícias sobre política, guerras, cultura popular. Todos os dias percebemos uma realidade pessoal e temos percepções individuais sobre ela. De que forma poderíamos sair de uma situação de passividade e viver uma vida ativa em relação às comunidades que nos cercam?</p>
+        <p>Para nós, uma vida ativa vai além de cumprir nossos deveres com excelência — significa usar nossa capacidade de raciocinar e entender para responder perguntas e mobilizar pessoas. Para isso, precisamos ler, entender, relacionar e confrontar ideias, entrar em contato com o que incomoda, interagir com pessoas que estão tentando responder as mesmas perguntas.</p>
+        <p>O entendimento que queremos criar tem direção: informar de forma precisa e simplificada aqueles que não têm o conhecimento para agregar, relacionar e sintetizar grandes volumes de informação em conhecimento direto e prático. A vida na sociedade capitalista é repleta de detalhes que passam despercebidos, mas afetam a vida de milhões.</p>
+        <p>Queremos saber como fenômenos como impostos e desemprego afetam diferentes tipos de pessoas — e, mais importante, por que é assim. Ao tornar noções vagas em conhecimento específico, é possível visualizar a dialética entre os fenômenos subjetivos que permeiam a sociedade e como a estrutura objetiva desta os reforça ou é afetada por eles.</p>
+        <p>Nos preocupamos em não cair em simplificações exageradas nem em disputas ideológicas dualistas, porque estas empobrecem o entendimento de fenômenos complexos. Ao mesmo tempo, entendemos que não é porque uma estatística saiu de uma base de dados que os debates se encerram nessa informação — bases de dados podem nascer enviesadas, modelos podem ser escolhidos para forçar resultados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Princípios ── -->
+  <section class="sobre-principios">
+    <div class="container">
+      <div class="sobre-principios__grid">
+        <div class="sobre-principio-card">
+          <div class="sobre-principio-card__num">01</div>
+          <h3 class="sobre-principio-card__title">Compreensão</h3>
+          <p class="sobre-principio-card__text">Alcançar um nível de entendimento superior sobre o que nos cerca por meio de análise rigorosa e metodologia sólida.</p>
+        </div>
+        <div class="sobre-principio-card">
+          <div class="sobre-principio-card__num">02</div>
+          <h3 class="sobre-principio-card__title">Simplificação</h3>
+          <p class="sobre-principio-card__text">Comunicar para o público não especializado de forma precisa, sem sacrificar a fidelidade ao conteúdo original.</p>
+        </div>
+        <div class="sobre-principio-card">
+          <div class="sobre-principio-card__num">03</div>
+          <h3 class="sobre-principio-card__title">Síntese</h3>
+          <p class="sobre-principio-card__text">Integrar perspectivas divergentes baseada em evidências empíricas e racionalidade, escapando de concepções dualistas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Organização ── -->
+  <section class="sobre-section section" id="organizacao">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-header__eyebrow">Como nos organizamos</p>
+        <h2 class="section-header__title">Estrutura</h2>
+      </div>
+
+      <!-- Áreas temáticas -->
+      <div class="sobre-org-bloco">
+        <h3 class="sobre-org-bloco__titulo">Áreas Temáticas</h3>
+        <p class="sobre-org-bloco__desc">As produções do ORCA se organizam em torno de sete áreas de pesquisa, cada uma com seus próprios pesquisadores e projetos em andamento.</p>
+        <div class="sobre-areas-grid">
+          <div class="sobre-area-item"><span class="sobre-area-item__num">01</span><span>Economia e Finanças</span></div>
+          <div class="sobre-area-item"><span class="sobre-area-item__num">02</span><span>Economia Internacional e Relações Exteriores</span></div>
+          <div class="sobre-area-item"><span class="sobre-area-item__num">03</span><span>Saúde Pública</span></div>
+          <div class="sobre-area-item"><span class="sobre-area-item__num">04</span><span>Trabalho e Emprego</span></div>
+          <div class="sobre-area-item"><span class="sobre-area-item__num">05</span><span>Política, Administração Pública e Transparência</span></div>
+          <div class="sobre-area-item"><span class="sobre-area-item__num">06</span><span>Sociedade, Consumo e Inovação</span></div>
+          <div class="sobre-area-item"><span class="sobre-area-item__num">07</span><span>Infraestrutura, Transportes e Tecnologia</span></div>
+        </div>
+      </div>
+
+      <!-- Cargos de produção -->
+      <div class="sobre-org-bloco">
+        <h3 class="sobre-org-bloco__titulo">Cargos de Produção</h3>
+        <p class="sobre-org-bloco__desc">Cada publicação é desenvolvida por membros com funções específicas, garantindo qualidade em todas as etapas — da formulação da pergunta à revisão final.</p>
+        <div class="sobre-cargos-grid">
+          <div class="sobre-cargo-item">
+            <strong>Coordenador Editorial</strong>
+            <span>Avalia pautas, aprova produções e é responsável pelos planos de produção.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Pesquisador Líder</strong>
+            <span>Formula a pergunta analítica, define o escopo e orienta o desenvolvimento da produção.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Assistente de Pesquisa</strong>
+            <span>Realiza levantamento bibliográfico, triagem e fichamento de referências.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Analista de Dados</strong>
+            <span>Extrai, trata e explora bases de dados, identificando padrões e recortes relevantes.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Bibliometrista</strong>
+            <span>Define protocolos de busca em revisões de literatura e orienta a triagem sistemática.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Redator Acadêmico</strong>
+            <span>Escreve o texto formal com introdução, desenvolvimento, conclusão e citações normativas.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Redator de Síntese</strong>
+            <span>Consolida fichamentos, identifica consensos e divergências, e formata o produto final.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Designer de Informação</strong>
+            <span>Prototipa e finaliza visualizações de dados, aplicando identidade visual e acessibilidade.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Designer Editorial</strong>
+            <span>Diagramação de relatórios e produção visual para divulgação científica.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Criador de Conteúdo</strong>
+            <span>Adapta produções para formatos digitais: posts, carrosséis, vídeos e newsletters.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Revisor de Conteúdo</strong>
+            <span>Avalia coerência metodológica, solidez dos argumentos e validade das conclusões.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Revisor Normativo</strong>
+            <span>Corrige gramática, ortografia e adequação às normas ABNT ou APA.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Analista de Processos</strong>
+            <span>Mapeia e documenta os fluxos de trabalho do ORCA, garantindo reprodutibilidade.</span>
+          </div>
+          <div class="sobre-cargo-item">
+            <strong>Documentador Técnico</strong>
+            <span>Redige manuais e procedimentos padrão, organiza o repositório de documentos.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Staff -->
+      <div class="sobre-org-bloco">
+        <h3 class="sobre-org-bloco__titulo">Áreas de Staff</h3>
+        <p class="sobre-org-bloco__desc">As áreas de apoio garantem o funcionamento institucional, a presença pública e a sustentabilidade do ORCA.</p>
+        <div class="sobre-staff-grid">
+          <div class="sobre-staff-card">
+            <div class="sobre-staff-card__area">Marketing e Presença Digital</div>
+            <ul>
+              <li><strong>Gestor de Redes Sociais</strong> — Calendário editorial, publicações institucionais e registro de atividades.</li>
+              <li><strong>Criador de Conteúdo</strong> — Estratégias criativas em vídeo, memes e formatos além de texto.</li>
+            </ul>
+          </div>
+          <div class="sobre-staff-card">
+            <div class="sobre-staff-card__area">Relações Institucionais</div>
+            <ul>
+              <li><strong>Representante Externo</strong> — Representa o ORCA em eventos, prospecta professores e entidades parceiras.</li>
+              <li><strong>Gestor de Networking</strong> — Administra a agenda de conexões e identifica oportunidades de colaboração.</li>
+            </ul>
+          </div>
+          <div class="sobre-staff-card">
+            <div class="sobre-staff-card__area">Gestão Administrativa</div>
+            <ul>
+              <li><strong>Administrador</strong> — Atas, arquivo de decisões, comunicados internos e calendário coletivo.</li>
+              <li><strong>Gestor de Projetos</strong> — Monitora prazos, entregáveis e sinaliza atrasos ao Coordenador Editorial.</li>
+            </ul>
+          </div>
+          <div class="sobre-staff-card">
+            <div class="sobre-staff-card__area">Gestão de Pessoas</div>
+            <ul>
+              <li><strong>Gestor de Pessoas</strong> — Processos seletivos, feedbacks e ferramentas de comunicação interna.</li>
+            </ul>
+          </div>
+          <div class="sobre-staff-card">
+            <div class="sobre-staff-card__area">Financeiro</div>
+            <ul>
+              <li><strong>Gestor Financeiro</strong> — Controle de entradas e saídas, editais, patrocínios e parcerias financeiras.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Redes & Links ── -->
+  <section class="sobre-contato">
+    <div class="container sobre-contato__inner">
+      <div class="sobre-contato__text">
+        <p class="sobre-contato__eyebrow">Acompanhe</p>
+        <h2 class="sobre-contato__title">Redes Sociais<br>e Links</h2>
+        <p class="sobre-contato__sub">Siga o ORCA nas redes e acesse nossos canais institucionais.</p>
+      </div>
+      <div class="sobre-contato__links">
+        <a href="#" class="sobre-social-link" target="_blank" rel="noopener">
+          <span class="sobre-social-link__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="sobre-social-link__info">
+            <span class="sobre-social-link__name">Instagram</span>
+            <span class="sobre-social-link__handle">@orca.fecap</span>
+          </span>
+          <svg class="sobre-social-link__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+
+        <a href="#" class="sobre-social-link" target="_blank" rel="noopener">
+          <span class="sobre-social-link__icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </span>
+          <span class="sobre-social-link__info">
+            <span class="sobre-social-link__name">LinkedIn</span>
+            <span class="sobre-social-link__handle">ORCA FECAP</span>
+          </span>
+          <svg class="sobre-social-link__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+
+        <a href="#" class="sobre-social-link" target="_blank" rel="noopener">
+          <span class="sobre-social-link__icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </span>
+          <span class="sobre-social-link__info">
+            <span class="sobre-social-link__name">X (Twitter)</span>
+            <span class="sobre-social-link__handle">@orca_fecap</span>
+          </span>
+          <svg class="sobre-social-link__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+
+        <a href="https://fecap.br" class="sobre-social-link sobre-social-link--fecap" target="_blank" rel="noopener">
+          <span class="sobre-social-link__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+          </span>
+          <span class="sobre-social-link__info">
+            <span class="sobre-social-link__name">FECAP</span>
+            <span class="sobre-social-link__handle">fecap.br</span>
+          </span>
+          <svg class="sobre-social-link__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer__main">
+    <div class="footer__brand">
+      <div class="footer__logo">
+        <span class="footer__logo-text">ORCA</span>
+        <span class="footer__logo-sub">Observatório de<br>Reflexão, Crítica<br>e Análise</span>
+      </div>
+      <p class="footer__tagline">Produção acadêmica independente de alunos da FECAP. Análise rigorosa de temas relevantes para a sociedade brasileira.</p>
+      <a href="https://fecap.br" target="_blank" rel="noopener" class="footer__fecap">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h3v3M10 2L5.5 6.5M5 3H2v7h7V7"/></svg>
+        Fundação Escola de Comércio Álvares Penteado
+      </a>
+    </div>
+    <div>
+      <h4 class="footer__col-title">Navegação</h4>
+      <ul class="footer__links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/publicacoes.html">Publicações</a></li>
+        <li><a href="/membros.html">Membros</a></li>
+        <li><a href="/sobre-nos.html">Sobre Nós</a></li>
+        <li><a href="/login">Área de Membros</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer__col-title">Áreas Temáticas</h4>
+      <ul class="footer__links">
+        <li><a href="/publicacoes.html?area=economia-financas">Economia e Finanças</a></li>
+        <li><a href="/publicacoes.html?area=economia-internacional">Economia Internacional</a></li>
+        <li><a href="/publicacoes.html?area=saude-publica">Saúde Pública</a></li>
+        <li><a href="/publicacoes.html?area=trabalho-emprego">Trabalho e Emprego</a></li>
+        <li><a href="/publicacoes.html?area=politica-administracao">Política e Administração</a></li>
+        <li><a href="/publicacoes.html?area=infraestrutura-tecnologia">Infraestrutura e Tecnologia</a></li>
+        <li><a href="/publicacoes.html?area=sociedade-consumo">Sociedade e Consumo</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer__col-title">Redes Sociais</h4>
+      <div class="footer__social-grid">
+        <a href="#" class="footer__social-link" target="_blank" rel="noopener">
+          <span class="footer__social-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          </span>Instagram
+        </a>
+        <a href="#" class="footer__social-link" target="_blank" rel="noopener">
+          <span class="footer__social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </span>LinkedIn
+        </a>
+        <a href="#" class="footer__social-link" target="_blank" rel="noopener">
+          <span class="footer__social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </span>X (Twitter)
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__divider"></div>
+  <div class="footer__bottom">
+    <span class="footer__copy">© 2025 ORCA · Observatório de Reflexão, Crítica e Análise · FECAP</span>
+    <nav class="footer__bottom-links">
+      <a href="/sobre-nos.html">Sobre</a>
+      <a href="/membros.html">Membros</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+</body>
+</html>

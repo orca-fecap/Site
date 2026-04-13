@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORCA — Membros</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/pages/membros.css">
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="topbar__inner">
+    <span class="topbar__left">Observatório de Reflexão, Crítica e Análise · FECAP</span>
+    <div class="topbar__right">
+      <div class="topbar__social">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter / X">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+      <div class="topbar__divider"></div>
+      <a href="/login" class="topbar__login">Área de Membros</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar" id="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo">
+      <!-- LOGO: quando tiver o arquivo, substitua o bloco abaixo por: -->
+           <img src="assets/logos/4.svg" alt="ORCA" class="navbar__logo-img">
+    </a>
+    <nav class="navbar__nav" aria-label="Navegação principal">
+      <a href="/" class="navbar__link">Home</a>
+      <div class="navbar__item">
+        <a href="/publicacoes" class="navbar__link">
+          Publicações
+          <svg class="navbar__dropdown-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg>
+        </a>
+        <div class="navbar__dropdown" role="menu">
+          <div class="navbar__dropdown-title">Por Área Temática</div>
+          <a href="/publicacoes?area=Economia+e+Finanças">Economia e Finanças</a>
+          <a href="/publicacoes?area=Economia+Internacional+e+Relações+Exteriores">Economia Internacional e Relações Exteriores</a>
+          <a href="/publicacoes?area=Saúde+Pública">Saúde Pública</a>
+          <a href="/publicacoes?area=Trabalho+e+Emprego">Trabalho e Emprego</a>
+          <a href="/publicacoes?area=Política%2C+Administração+Pública+e+Transparência">Política, Administração Pública e Transparência</a>
+          <a href="/publicacoes?area=Infraestrutura%2C+Transportes+e+Tecnologia">Infraestrutura, Transportes e Tecnologia</a>
+          <a href="/publicacoes?area=Sociedade%2C+Consumo+e+Inovação">Sociedade, Consumo e Inovação</a>
+        </div>
+      </div>
+      <a href="/membros" class="navbar__link active">Membros</a>
+      <a href="/quem-somos" class="navbar__link">Quem Somos</a>
+    </nav>
+    <button class="navbar__toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== MOBILE MENU ===================== -->
+<nav class="navbar__mobile" aria-label="Navegação mobile">
+  <a href="/" class="navbar__mobile-link">Home</a>
+  <a href="/publicacoes" class="navbar__mobile-link" data-dropdown>
+    Publicações
+    <svg class="navbar__mobile-arrow" style="width:16px;height:16px;transition:transform 200ms;" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg>
+  </a>
+  <div class="navbar__mobile-sub">
+    <a href="/publicacoes?area=Economia+e+Finanças">Economia e Finanças</a>
+    <a href="/publicacoes?area=Economia+Internacional+e+Relações+Exteriores">Economia Internacional</a>
+    <a href="/publicacoes?area=Saúde+Pública">Saúde Pública</a>
+    <a href="/publicacoes?area=Trabalho+e+Emprego">Trabalho e Emprego</a>
+    <a href="/publicacoes?area=Política%2C+Administração+Pública+e+Transparência">Política e Administração</a>
+    <a href="/publicacoes?area=Infraestrutura%2C+Transportes+e+Tecnologia">Infraestrutura e Tecnologia</a>
+    <a href="/publicacoes?area=Sociedade%2C+Consumo+e+Inovação">Sociedade e Consumo</a>
+  </div>
+  <a href="/membros" class="navbar__mobile-link active">Membros</a>
+  <a href="/quem-somos" class="navbar__mobile-link">Quem Somos</a>
+  <a href="/login" class="btn btn--primary navbar__mobile-login">Área de Membros</a>
+</nav>
+
+<!-- ===================== MAIN ===================== -->
+<main>
+
+  <!-- Cabeçalho -->
+  <div class="membros-header">
+    <div class="container">
+      <p class="section-header__eyebrow">Equipe</p>
+      <h1 class="membros-header__title">Membros</h1>
+      <p class="membros-header__sub">Conheça os integrantes do Observatório de Reflexão, Crítica e Análise</p>
+    </div>
+  </div>
+
+  <div class="container membros-content" id="membros-content">
+    <p class="membros-loading">Carregando...</p>
+  </div>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer__main">
+    <div class="footer__brand">
+      <div class="footer__logo">
+			<img src="assets/logos/3.svg" alt="ORCA" class="navbar__logo-img">
+        <span class="footer__logo-sub">Observatório de<br>Reflexão, Crítica<br>e Análise</span>
+      </div>
+      <p class="footer__tagline">Produção acadêmica independente de alunos da FECAP. Análise rigorosa de temas relevantes para a sociedade brasileira.</p>
+      <a href="https://fecap.br" target="_blank" rel="noopener" class="footer__fecap">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h3v3M10 2L5.5 6.5M5 3H2v7h7V7"/></svg>
+        Fundação Escola de Comércio Álvares Penteado
+      </a>
+    </div>
+    <div>
+      <h4 class="footer__col-title">Navegação</h4>
+      <ul class="footer__links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/publicacoes">Publicações</a></li>
+        <li><a href="/membros">Membros</a></li>
+        <li><a href="/quem-somos">Quem Somos</a></li>
+        <li><a href="/login">Área de Membros</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer__col-title">Áreas Temáticas</h4>
+      <ul class="footer__links">
+        <li><a href="/publicacoes?area=Economia+e+Finanças">Economia e Finanças</a></li>
+        <li><a href="/publicacoes?area=Economia+Internacional+e+Relações+Exteriores">Economia Internacional</a></li>
+        <li><a href="/publicacoes?area=Saúde+Pública">Saúde Pública</a></li>
+        <li><a href="/publicacoes?area=Trabalho+e+Emprego">Trabalho e Emprego</a></li>
+        <li><a href="/publicacoes?area=Política%2C+Administração+Pública+e+Transparência">Política e Administração</a></li>
+        <li><a href="/publicacoes?area=Infraestrutura%2C+Transportes+e+Tecnologia">Infraestrutura e Tecnologia</a></li>
+        <li><a href="/publicacoes?area=Sociedade%2C+Consumo+e+Inovação">Sociedade e Consumo</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer__col-title">Redes Sociais</h4>
+      <div class="footer__social-grid">
+        <a href="#" class="footer__social-link" target="_blank" rel="noopener">
+          <span class="footer__social-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></span>Instagram
+        </a>
+        <a href="#" class="footer__social-link" target="_blank" rel="noopener">
+          <span class="footer__social-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></span>LinkedIn
+        </a>
+        <a href="#" class="footer__social-link" target="_blank" rel="noopener">
+          <span class="footer__social-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>X (Twitter)
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__divider"></div>
+  <div class="footer__bottom">
+    <span class="footer__copy">© 2025 ORCA · Observatório de Reflexão, Crítica e Análise · FECAP</span>
+    <nav class="footer__bottom-links">
+      <a href="/quem-somos">Estatuto</a>
+      <a href="/quem-somos">Sobre</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+<script src="js/membros.js"></script>
+</body>
+</html>

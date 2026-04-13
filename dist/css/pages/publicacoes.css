@@ -1,0 +1,732 @@
+/* =====================================================
+   ORCA — Página de Publicações
+   ===================================================== */
+
+/* ── Cabeçalho ─────────────────────────────────────── */
+
+.pub-page-header {
+  background: var(--navy);
+  padding: var(--space-12) 0 var(--space-8);
+  position: relative;
+  overflow: hidden;
+}
+
+.pub-page-header::after {
+  content: 'PUBLICAÇÕES';
+  position: absolute;
+  right: -20px;
+  bottom: -30px;
+  font-family: var(--font-display);
+  font-size: 10rem;
+  letter-spacing: 0.05em;
+  color: rgba(191,183,168,0.04);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pub-page-header .section-header__eyebrow {
+  color: var(--red);
+  margin-bottom: var(--space-2);
+}
+
+.pub-page-header__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: var(--space-3);
+}
+
+.pub-page-header__sub {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  color: var(--beige);
+  opacity: 0.65;
+  font-weight: 300;
+}
+
+/* ── Layout principal ──────────────────────────────── */
+
+.pub-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--space-12);
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-16);
+  align-items: start;
+}
+
+/* ── Sidebar de filtros ────────────────────────────── */
+
+.pub-filters {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-6));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.pub-filters__group {}
+
+.pub-filters__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.pub-filters__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pub-filter-btn {
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--duration) var(--ease),
+              color var(--duration) var(--ease);
+  line-height: 1.4;
+}
+
+.pub-filter-btn:hover {
+  background: rgba(22,34,38,0.05);
+  color: var(--navy);
+}
+
+.pub-filter-btn.active {
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 500;
+}
+
+.pub-filters__limpar {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+  background: none;
+  border: none;
+  padding: var(--space-2) 0;
+  cursor: pointer;
+  transition: opacity var(--duration) var(--ease);
+  text-align: left;
+}
+
+.pub-filters__limpar:hover { opacity: 0.7; }
+
+/* ── Conteúdo ──────────────────────────────────────── */
+
+.pub-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.pub-controls__total {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.pub-filters__mobile-toggle {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+/* ── Grid de cards ─────────────────────────────────── */
+
+.pub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  min-height: 400px;
+}
+
+.pub-grid__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-16) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pub-grid__empty-icon {
+  font-size: 2.5rem;
+  opacity: 0.25;
+}
+
+.pub-grid__empty-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--navy);
+  opacity: 0.4;
+}
+
+.pub-grid__empty-sub {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Skeleton */
+.pub-grid__skeleton { display: contents; }
+
+.skeleton-card {
+  height: 300px;
+  background: linear-gradient(90deg, #e8e4de 25%, #f0ece6 50%, #e8e4de 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--radius-md);
+}
+
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+
+/* ── Paginação ─────────────────────────────────────── */
+
+.pub-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-12);
+}
+
+.pub-page-btn {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all var(--duration) var(--ease);
+  min-width: 38px;
+  text-align: center;
+}
+
+.pub-page-btn:hover {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.pub-page-btn.active {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+.pub-page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pub-page-btn:disabled:hover {
+  background: var(--surface);
+  color: var(--navy);
+  border-color: var(--border);
+}
+
+/* ── Página individual de publicação ───────────────── */
+
+.post-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: var(--space-12);
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-16);
+  align-items: start;
+}
+
+.post-header {
+  margin-bottom: var(--space-8);
+}
+
+.post-header__area {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: var(--space-3);
+}
+
+.post-header__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: 0.03em;
+  color: var(--navy);
+  line-height: 1.05;
+  margin-bottom: var(--space-4);
+}
+
+.post-header__subtitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+  line-height: 1.4;
+}
+
+.post-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-8);
+}
+
+.post-header__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.post-header__meta-label {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.post-header__meta-value {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.post-capa {
+  width: 100%;
+  aspect-ratio: 16/6;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-8);
+}
+
+/* Conteúdo HTML do post */
+.post-body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.8;
+  color: var(--navy);
+}
+
+.post-body h1 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: 0.03em;
+  margin: var(--space-8) 0 var(--space-4);
+}
+
+.post-body h2 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: var(--space-8) 0 var(--space-3);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--red);
+}
+
+.post-body h3 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: var(--space-6) 0 var(--space-2);
+}
+
+.post-body p { margin-bottom: var(--space-4); }
+
+.post-body blockquote {
+  border-left: 3px solid var(--beige-dark);
+  padding-left: var(--space-6);
+  color: var(--text-muted);
+  font-style: italic;
+  margin: var(--space-6) 0;
+}
+
+.post-body a { color: var(--red); text-decoration: underline; }
+
+.post-body img {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  margin: var(--space-6) 0;
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.post-body li { margin-bottom: var(--space-2); }
+
+/* Sidebar do post */
+.post-sidebar {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-6));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.post-sidebar__box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+
+.post-sidebar__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.post-sidebar__tipo {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: var(--space-2);
+}
+
+.post-sidebar__area {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.post-sidebar__date {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ── Responsividade ────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .pub-layout {
+    grid-template-columns: 200px 1fr;
+    gap: var(--space-8);
+  }
+  .pub-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .post-layout {
+    grid-template-columns: 1fr 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pub-layout {
+    grid-template-columns: 1fr;
+  }
+  .pub-filters {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--surface);
+    z-index: 150;
+    padding: var(--space-8) var(--space-6);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 300ms var(--ease);
+  }
+  .pub-filters.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+  .pub-filters__mobile-toggle { display: flex; }
+  .pub-grid { grid-template-columns: repeat(2, 1fr); }
+  .post-layout { grid-template-columns: 1fr; }
+  .post-sidebar { position: static; }
+}
+
+@media (max-width: 480px) {
+  .pub-grid { grid-template-columns: 1fr; }
+}
+
+/* =====================================================
+   ORCA — pub-card patch
+   Substitui / complementa as classes de card existentes
+   em publicacoes.css
+   ===================================================== */
+
+/* ── Wrapper do card ───────────────────────────────── */
+
+.pub-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);          /* #f2f2f2 */
+  border-radius: var(--radius-md);
+  border: 0.5px solid var(--border);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow var(--duration) var(--ease),
+              transform  var(--duration) var(--ease);
+}
+
+.pub-card:hover {
+  box-shadow: 0 4px 20px rgba(22, 34, 38, 0.10);
+  transform: translateY(-2px);
+}
+
+/* ── Imagem ────────────────────────────────────────── */
+
+.pub-card__img-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--navy);
+  flex-shrink: 0;
+}
+
+.pub-card__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 400ms var(--ease);
+}
+
+.pub-card:hover .pub-card__img-wrap img {
+  transform: scale(1.04);
+}
+
+.pub-card__img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  color: rgba(191, 183, 168, 0.25);  /* beige apagado */
+  background: var(--navy);
+}
+
+/* ── Corpo ─────────────────────────────────────────── */
+
+.pub-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 16px 16px;
+  gap: 8px;
+}
+
+/* ── Meta superior: badges de área + tipo ──────────── */
+
+.pub-card__meta-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Badge base */
+.badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.625rem;              /* 10px */
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Tipo de produção — bege escuro para todos */
+.badge--tipo {
+  background: rgba(166, 143, 114, 0.15);
+  color: #6b4e28;
+}
+
+/* ── Cores por área temática ───────────────────────── */
+
+/* Economia e Finanças → azul institucional */
+.badge--area-economia {
+  background: rgba(59, 103, 191, 0.12);
+  color: #2a4a99;
+}
+
+/* Economia Internacional e Relações Exteriores → azul mais claro */
+.badge--area-internacional {
+  background: rgba(99, 176, 242, 0.18);
+  color: #1a5c8a;
+}
+
+/* Saúde Pública → verde (fora da paleta principal, necessário para contraste) */
+.badge--area-saude {
+  background: rgba(60, 140, 80, 0.13);
+  color: #2a6038;
+}
+
+/* Trabalho e Emprego → bege escuro */
+.badge--area-trabalho {
+  background: rgba(166, 143, 114, 0.20);
+  color: #6b4e28;
+}
+
+/* Política, Adm. Pública e Transparência → vermelho institucional */
+.badge--area-politica {
+  background: rgba(191, 77, 52, 0.12);
+  color: #9a2e18;
+}
+
+/* Infraestrutura, Transportes e Tecnologia → navy */
+.badge--area-infraestrutura {
+  background: rgba(22, 34, 38, 0.08);
+  color: #162226;
+}
+
+/* Sociedade, Consumo e Inovação → azul médio */
+.badge--area-sociedade {
+  background: rgba(74, 136, 217, 0.14);
+  color: #1e4d8c;
+}
+
+/* ── Título ────────────────────────────────────────── */
+
+.pub-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);        /* ~14px */
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.35;
+  margin: 0;
+  /* Clamp a 3 linhas */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Excerpt ───────────────────────────────────────── */
+
+.pub-card__excerpt {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);        /* ~12–13px */
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin: 0;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Footer: data + seta ───────────────────────────── */
+
+.pub-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--border);
+}
+
+.pub-card__date {
+  font-family: var(--font-heading);
+  font-size: 0.625rem;              /* 10px */
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pub-card__arrow {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--duration) var(--ease);
+}
+
+.pub-card:hover .pub-card__arrow {
+  background: var(--red);
+}
+
+.pub-card__arrow svg {
+  width: 10px;
+  height: 10px;
+  stroke: var(--white);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Remove classes antigas que conflitam ──────────── */
+/* (as regras abaixo sobrescrevem — se preferir, delete do CSS antigo)  */
+
+.pub-card__area { display: none; }   /* substituída por .badge--area-* */
+.pub-card__tipo { display: none; }   /* substituída por .badge--tipo    */
+.pub-card__meta { display: none; }   /* substituída por .pub-card__footer */
