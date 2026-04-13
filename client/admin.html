@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORCA — Painel Admin</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="admin-sidebar" id="admin-sidebar">
+  <div class="admin-sidebar__top">
+    <a href="/" class="admin-sidebar__logo">
+      <span class="admin-sidebar__wordmark">ORCA</span>
+    </a>
+    <span class="admin-sidebar__badge">Admin</span>
+  </div>
+
+  <nav class="admin-nav">
+    <button class="admin-nav__item active" data-section="publicacoes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Publicações
+      <span class="admin-nav__badge" id="badge-pendentes" style="display:none">0</span>
+    </button>
+    <button class="admin-nav__item" data-section="usuarios">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      Usuários
+    </button>
+    <button class="admin-nav__item" data-section="logs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Logs
+    </button>
+    <button class="admin-nav__item" data-section="membros">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Membros
+    </button>
+  </nav>
+
+  <div class="admin-sidebar__footer">
+    <div class="admin-sidebar__user" id="admin-user-info">
+      <span class="admin-sidebar__user-name">—</span>
+      <span class="admin-sidebar__user-role">Administrador</span>
+    </div>
+    <button class="admin-sidebar__logout" id="btn-logout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      Sair
+    </button>
+  </div>
+</aside>
+
+<!-- ===================== MAIN ===================== -->
+<div class="admin-main">
+
+  <header class="admin-topbar">
+    <button class="admin-topbar__toggle" id="sidebar-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <h1 class="admin-topbar__title" id="admin-page-title">Publicações</h1>
+    <a href="/" class="admin-topbar__site" target="_blank">
+      Ver site
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="width:13px;height:13px;"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </header>
+
+  <!-- SEÇÃO: Publicações -->
+  <section class="admin-section active" id="section-publicacoes">
+    <div class="admin-filters">
+      <div class="admin-filters__group">
+        <button class="admin-filter active" data-status="">Todas</button>
+        <button class="admin-filter" data-status="enviado">
+          Aguardando aprovação <span class="admin-filter__dot"></span>
+        </button>
+        <button class="admin-filter" data-status="publicado">Publicadas</button>
+        <button class="admin-filter" data-status="rascunho">Rascunhos</button>
+        <button class="admin-filter" data-status="rejeitado">Rejeitadas</button>
+      </div>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="table-publicacoes">
+        <thead>
+          <tr>
+            <th>Título</th><th>Tipo</th><th>Área</th><th>Autor</th>
+            <th>Status</th><th>Data</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-publicacoes">
+          <tr><td colspan="7" class="admin-table__empty">Carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SEÇÃO: Usuários -->
+  <section class="admin-section" id="section-usuarios">
+    <div class="admin-section__header">
+      <h2 class="admin-section__title">Usuários</h2>
+      <button class="btn btn--primary btn--sm" id="btn-novo-usuario">+ Novo usuário</button>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Nome</th><th>Usuário</th><th>E-mail</th><th>Perfil</th>
+            <th>Status</th><th>Criado em</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-usuarios">
+          <tr><td colspan="7" class="admin-table__empty">Carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SEÇÃO: Logs -->
+  <section class="admin-section" id="section-logs">
+    <div class="admin-section__header">
+      <h2 class="admin-section__title">Logs do Sistema</h2>
+      <button class="btn btn--outline btn--sm" id="btn-refresh-logs">↺ Atualizar</button>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Ação</th><th>Usuário</th><th>Detalhe</th><th>IP</th><th>Data</th></tr>
+        </thead>
+        <tbody id="tbody-logs">
+          <tr><td colspan="5" class="admin-table__empty">Carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SEÇÃO: Membros -->
+  <section class="admin-section" id="section-membros">
+    <div class="admin-section__header">
+      <h2 class="admin-section__title">Membros</h2>
+      <button class="btn btn--primary btn--sm" id="btn-novo-membro">+ Novo membro</button>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Nome</th><th>Área Principal</th><th>Cargo Gestão</th>
+            <th>Cargo Produção</th><th>Curso</th><th>Ordem</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-membros">
+          <tr><td colspan="7" class="admin-table__empty">Carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div><!-- /.admin-main -->
+
+<!-- ===================== MODAIS ===================== -->
+
+<!-- Modal: Revisar publicação -->
+<div class="admin-modal" id="modal-publicacao" aria-hidden="true">
+  <div class="admin-modal__backdrop"></div>
+  <div class="admin-modal__box">
+    <div class="admin-modal__header">
+      <h3 class="admin-modal__title" id="modal-pub-titulo">—</h3>
+      <button class="admin-modal__close" data-modal="modal-publicacao">✕</button>
+    </div>
+    <div class="admin-modal__body">
+      <div class="modal-pub-meta" id="modal-pub-meta"></div>
+      <div class="modal-pub-preview" id="modal-pub-preview"></div>
+    </div>
+    <div class="admin-modal__footer" id="modal-pub-acoes"></div>
+  </div>
+</div>
+
+<!-- Modal: Rejeitar -->
+<div class="admin-modal" id="modal-rejeitar" aria-hidden="true">
+  <div class="admin-modal__backdrop"></div>
+  <div class="admin-modal__box admin-modal__box--sm">
+    <div class="admin-modal__header">
+      <h3 class="admin-modal__title">Motivo da rejeição</h3>
+      <button class="admin-modal__close" data-modal="modal-rejeitar">✕</button>
+    </div>
+    <div class="admin-modal__body">
+      <p class="admin-modal__info">Opcional — o autor receberá este comentário.</p>
+      <textarea class="admin-textarea" id="textarea-rejeicao" rows="4" placeholder="Descreva o motivo..."></textarea>
+    </div>
+    <div class="admin-modal__footer">
+      <button class="btn btn--outline btn--sm" data-modal="modal-rejeitar">Cancelar</button>
+      <button class="btn btn--red btn--sm" id="btn-confirmar-rejeicao">Confirmar rejeição</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Usuário -->
+<div class="admin-modal" id="modal-usuario" aria-hidden="true">
+  <div class="admin-modal__backdrop"></div>
+  <div class="admin-modal__box admin-modal__box--sm">
+    <div class="admin-modal__header">
+      <h3 class="admin-modal__title" id="modal-user-titulo">Novo usuário</h3>
+      <button class="admin-modal__close" data-modal="modal-usuario">✕</button>
+    </div>
+    <div class="admin-modal__body">
+      <div class="admin-modal__alert" id="modal-user-alert"></div>
+      <div class="form-field">
+        <label class="form-label">Nome completo</label>
+        <input class="form-input" type="text" id="user-nome">
+      </div>
+      <div class="form-field">
+        <label class="form-label">Usuário</label>
+        <input class="form-input" type="text" id="user-username" autocapitalize="none">
+      </div>
+      <div class="form-field">
+        <label class="form-label">E-mail</label>
+        <input class="form-input" type="email" id="user-email">
+      </div>
+      <div class="form-field">
+        <label class="form-label">
+          Senha
+          <span id="user-senha-hint" style="font-weight:400;text-transform:none;letter-spacing:0">
+            (deixe em branco para não alterar)
+          </span>
+        </label>
+        <input class="form-input" type="password" id="user-senha" placeholder="Mínimo 8 caracteres">
+      </div>
+      <div class="form-field">
+        <label class="form-label">Perfil</label>
+        <select class="form-input" id="user-role">
+          <option value="autor">Autor</option>
+          <option value="admin">Administrador</option>
+        </select>
+      </div>
+    </div>
+    <div class="admin-modal__footer">
+      <button class="btn btn--outline btn--sm" data-modal="modal-usuario">Cancelar</button>
+      <button class="btn btn--primary btn--sm" id="btn-salvar-usuario">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Membro -->
+<div class="admin-modal" id="modal-membro" aria-hidden="true">
+  <div class="admin-modal__backdrop"></div>
+  <div class="admin-modal__box">
+    <div class="admin-modal__header">
+      <h3 class="admin-modal__title" id="modal-membro-titulo">Novo membro</h3>
+      <button class="admin-modal__close" data-modal="modal-membro">✕</button>
+    </div>
+    <div class="admin-modal__body">
+      <div class="admin-modal__alert" id="modal-membro-alert"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="form-field">
+          <label class="form-label">Nome completo <span style="color:var(--red)">*</span></label>
+          <input class="form-input" type="text" id="m-nome">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Curso</label>
+          <input class="form-input" type="text" id="m-curso" placeholder="ex: Ciências Econômicas">
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="form-field">
+          <label class="form-label">Área principal <span style="color:var(--red)">*</span></label>
+          <select class="form-input" id="m-area">
+            <option value="">Selecione...</option>
+            <optgroup label="Áreas de Linha">
+              <option>Economia e Finanças</option>
+              <option>Economia Internacional e Relações Exteriores</option>
+              <option>Saúde Pública</option>
+              <option>Trabalho e Emprego</option>
+              <option>Política, Administração Pública e Transparência</option>
+              <option>Infraestrutura, Transportes e Tecnologia</option>
+              <option>Sociedade, Consumo e Inovação</option>
+            </optgroup>
+            <optgroup label="Áreas de Staff">
+              <option>Marketing, Mídia e Presença Digital</option>
+              <option>Relações Institucionais</option>
+              <option>Gestão Administrativa</option>
+              <option>Gestão de Pessoas</option>
+              <option>Financeiro</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Ordem de exibição</label>
+          <input class="form-input" type="number" id="m-ordem" value="0" min="0">
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="form-field">
+          <label class="form-label">Cargo de gestão</label>
+          <select class="form-input" id="m-cargo-gestao">
+            <option value="">Nenhum</option>
+            <option>Presidente</option>
+            <option>Vice-Presidente</option>
+            <option>Líder de Área</option>
+          </select>
+        </div>
+        <div class="form-field">
+		  <label class="form-label">Cargo de produção / função</label>
+		  <input class="form-input" type="text" id="m-cargo-producao"
+				 placeholder="ex: Pesquisador Líder, Analista de Dados">
+		</div>
+
+      <div class="form-field">
+        <label class="form-label">Também atua em (outras áreas)</label>
+        <div class="admin-checkboxes" id="m-outras-areas">
+          <label class="admin-checkbox-item"><input type="checkbox" value="Economia e Finanças"> Economia e Finanças</label>
+          <label class="admin-checkbox-item"><input type="checkbox" value="Economia Internacional e Relações Exteriores"> Economia Internacional</label>
+          <label class="admin-checkbox-item"><input type="checkbox" value="Saúde Pública"> Saúde Pública</label>
+          <label class="admin-checkbox-item"><input type="checkbox" value="Trabalho e Emprego"> Trabalho e Emprego</label>
+          <label class="admin-checkbox-item"><input type="checkbox" value="Política, Administração Pública e Transparência"> Política e Administração</label>
+          <label class="admin-checkbox-item"><input type="checkbox" value="Infraestrutura, Transportes e Tecnologia"> Infraestrutura e Tecnologia</label>
+          <label class="admin-checkbox-item"><input type="checkbox" value="Sociedade, Consumo e Inovação"> Sociedade e Consumo</label>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label">Foto</label>
+        <div class="admin-foto-wrap">
+          <div class="admin-foto-placeholder" id="m-foto-placeholder">ORCA</div>
+          <img class="admin-foto-preview" id="m-foto-preview" src="" alt="">
+          <input type="file" id="m-foto-input" accept="image/jpeg,image/png,image/webp" style="display:none">
+          <button class="btn btn--outline btn--sm" id="btn-m-foto" type="button">Escolher foto</button>
+          <span style="font-size:var(--text-xs);color:var(--text-muted)" id="m-foto-nome">Nenhuma foto</span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label">Redes Sociais</label>
+        <div class="form-field--redes">
+          <div class="form-field">
+            <label class="form-label form-label--small">LinkedIn</label>
+            <input class="form-input" type="url" id="m-linkedin" placeholder="https://linkedin.com/in/...">
+          </div>
+          <div class="form-field">
+            <label class="form-label form-label--small">Instagram</label>
+            <input class="form-input" type="url" id="m-instagram" placeholder="https://instagram.com/...">
+          </div>
+          <div class="form-field">
+            <label class="form-label form-label--small">Twitter / X</label>
+            <input class="form-input" type="url" id="m-twitter" placeholder="https://x.com/...">
+          </div>
+          <div class="form-field">
+            <label class="form-label form-label--small">Lattes</label>
+            <input class="form-input" type="url" id="m-lattes" placeholder="http://lattes.cnpq.br/...">
+          </div>
+          <div class="form-field">
+            <label class="form-label form-label--small">E-mail público</label>
+            <input class="form-input" type="email" id="m-email" placeholder="nome@email.com">
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="admin-modal__footer">
+      <button class="btn btn--outline btn--sm" data-modal="modal-membro">Cancelar</button>
+      <button class="btn btn--primary btn--sm" id="btn-salvar-membro">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

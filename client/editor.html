@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORCA — Editor</title>
+  <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages/editor.css">
+</head>
+<body class="editor-body">
+
+<!-- ════════════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════════════ -->
+<aside class="editor-sidebar" id="editor-sidebar">
+
+  <div class="editor-sidebar__top">
+    <a href="/" class="editor-sidebar__logo">
+      <span class="editor-sidebar__wordmark">ORCA</span>
+    </a>
+  </div>
+
+  <div class="editor-sidebar__section">
+    <span class="editor-sidebar__label">Minhas publicações</span>
+    <button class="btn btn--primary btn--sm editor-sidebar__new" id="btn-nova-pub">
+      + Nova publicação
+    </button>
+  </div>
+
+  <ul class="editor-pub-list" id="editor-pub-list">
+    <li class="editor-pub-list__empty">Carregando...</li>
+  </ul>
+
+  <div class="editor-sidebar__footer">
+    <div class="editor-sidebar__user">
+      <span class="editor-sidebar__user-name" id="editor-user-name">—</span>
+      <span class="editor-sidebar__user-role" id="editor-user-role">Autor</span>
+    </div>
+    <button class="editor-sidebar__logout" id="btn-logout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+      </svg>
+      Sair
+    </button>
+  </div>
+
+</aside>
+
+<!-- ════════════════════════════════════════════════
+     MAIN
+════════════════════════════════════════════════ -->
+<div class="editor-main">
+
+  <!-- Topbar -->
+  <header class="editor-topbar">
+    <button class="editor-topbar__toggle" id="sidebar-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="editor-topbar__status">
+      <span class="editor-status-dot editor-status-dot--rascunho"></span>
+      <span id="editor-status-text">Rascunho</span>
+    </div>
+
+    <div class="editor-topbar__actions">
+      <button class="btn btn--outline btn--sm" id="btn-salvar" disabled>
+        Salvar rascunho
+      </button>
+      <button class="btn btn--primary btn--sm" id="btn-enviar" disabled>
+        Enviar para aprovação
+      </button>
+    </div>
+  </header>
+
+  <!-- Estado vazio -->
+  <div class="editor-empty" id="editor-empty">
+    <div class="editor-empty__inner">
+      <span class="editor-empty__icon">✍</span>
+      <h2 class="editor-empty__title">Nenhuma publicação selecionada</h2>
+      <p class="editor-empty__sub">Selecione uma publicação na sidebar ou crie uma nova.</p>
+      <button class="btn btn--primary" id="btn-nova-pub-2">+ Nova publicação</button>
+    </div>
+  </div>
+
+  <!-- Workspace -->
+  <div class="editor-workspace" id="editor-workspace" style="display:none">
+
+    <!-- Loading state (enquanto o fetch carrega) -->
+    <div class="editor-loading" id="editor-loading" style="display:none">
+      <div class="editor-loading__spinner"></div>
+      <span>Carregando publicação...</span>
+    </div>
+
+    <!-- Formulário real -->
+    <div id="editor-form" style="display:none">
+
+      <!-- Metadados -->
+      <div class="editor-meta container">
+
+        <div class="editor-meta__row">
+          <div class="form-field">
+            <label class="form-label" for="meta-titulo">
+              Título <span class="form-required">*</span>
+            </label>
+            <input class="form-input editor-meta__titulo" type="text" id="meta-titulo"
+                   placeholder="Título da publicação" maxlength="200" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="meta-subtitulo">Subtítulo</label>
+            <input class="form-input" type="text" id="meta-subtitulo"
+                   placeholder="Subtítulo (opcional)" maxlength="300" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="editor-meta__row editor-meta__row--3">
+          <div class="form-field">
+            <label class="form-label" for="meta-tipo">
+              Tipo editorial <span class="form-required">*</span>
+            </label>
+            <select class="form-input" id="meta-tipo">
+              <option value="">Selecione...</option>
+              <option value="Texto Acadêmico">Texto Acadêmico</option>
+              <option value="Revisão e Síntese de Literatura">Revisão e Síntese de Literatura</option>
+              <option value="Compilação e Documentação de Processos">Compilação e Documentação de Processos</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="meta-subtipo">Subtipo</label>
+            <input class="form-input" type="text" id="meta-subtipo"
+                   placeholder="ex: Artigo de Opinião" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="meta-area">
+              Área temática <span class="form-required">*</span>
+            </label>
+            <select class="form-input" id="meta-area">
+              <option value="">Selecione...</option>
+              <option>Economia e Finanças</option>
+              <option>Economia Internacional e Relações Exteriores</option>
+              <option>Saúde Pública</option>
+              <option>Trabalho e Emprego</option>
+              <option>Política, Administração Pública e Transparência</option>
+              <option>Infraestrutura, Transportes e Tecnologia</option>
+              <option>Sociedade, Consumo e Inovação</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="editor-meta__row editor-meta__row--2">
+          <div class="form-field">
+            <label class="form-label" for="meta-autores">Autores (exibição pública)</label>
+            <input class="form-input" type="text" id="meta-autores"
+                   placeholder="ex: João Silva, Maria Souza" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Imagem de capa</label>
+            <div class="editor-upload-wrap">
+              <input type="file" id="meta-capa"
+                     accept="image/jpeg,image/png,image/webp" style="display:none">
+              <button class="btn btn--outline btn--sm" id="btn-capa" type="button">
+                Escolher imagem
+              </button>
+              <span class="editor-upload-name" id="capa-nome">Nenhuma imagem</span>
+              <img class="editor-capa-preview" id="capa-preview" src="" alt=""
+                   style="display:none">
+            </div>
+          </div>
+        </div>
+
+        <div class="editor-meta__alert" id="meta-alert"></div>
+      </div><!-- /.editor-meta -->
+
+      <!-- Quill -->
+      <div class="editor-quill-wrap container">
+        <div id="quill-editor"></div>
+      </div>
+
+    </div><!-- /#editor-form -->
+  </div><!-- /#editor-workspace -->
+
+</div><!-- /.editor-main -->
+
+<!-- ════════════════════════════════════════════════
+     MODAL: Nova publicação
+════════════════════════════════════════════════ -->
+<div class="admin-modal" id="modal-nova-pub" aria-hidden="true">
+  <div class="admin-modal__backdrop"></div>
+  <div class="admin-modal__box admin-modal__box--sm">
+    <div class="admin-modal__header">
+      <h3 class="admin-modal__title">Nova publicação</h3>
+      <button class="admin-modal__close" data-modal-close="modal-nova-pub">✕</button>
+    </div>
+    <div class="admin-modal__body">
+      <div class="admin-modal__alert" id="modal-nova-alert"></div>
+      <div class="form-field">
+        <label class="form-label">Título <span class="form-required">*</span></label>
+        <input class="form-input" type="text" id="nova-titulo"
+               placeholder="Título da publicação" autocomplete="off">
+      </div>
+      <div class="form-field">
+        <label class="form-label">Tipo editorial <span class="form-required">*</span></label>
+        <select class="form-input" id="nova-tipo">
+          <option value="">Selecione...</option>
+          <option value="Texto Acadêmico">Texto Acadêmico</option>
+          <option value="Revisão e Síntese de Literatura">Revisão e Síntese de Literatura</option>
+          <option value="Compilação e Documentação de Processos">Compilação e Documentação de Processos</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Área temática <span class="form-required">*</span></label>
+        <select class="form-input" id="nova-area">
+          <option value="">Selecione...</option>
+          <option>Economia e Finanças</option>
+          <option>Economia Internacional e Relações Exteriores</option>
+          <option>Saúde Pública</option>
+          <option>Trabalho e Emprego</option>
+          <option>Política, Administração Pública e Transparência</option>
+          <option>Infraestrutura, Transportes e Tecnologia</option>
+          <option>Sociedade, Consumo e Inovação</option>
+        </select>
+      </div>
+    </div>
+    <div class="admin-modal__footer">
+      <button class="btn btn--outline btn--sm" data-modal-close="modal-nova-pub">
+        Cancelar
+      </button>
+      <button class="btn btn--primary btn--sm" id="btn-criar-pub">Criar rascunho</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     MODAL: Confirmar envio
+════════════════════════════════════════════════ -->
+<div class="admin-modal" id="modal-enviar" aria-hidden="true">
+  <div class="admin-modal__backdrop"></div>
+  <div class="admin-modal__box admin-modal__box--sm">
+    <div class="admin-modal__header">
+      <h3 class="admin-modal__title">Enviar para aprovação</h3>
+      <button class="admin-modal__close" data-modal-close="modal-enviar">✕</button>
+    </div>
+    <div class="admin-modal__body">
+      <p class="admin-modal__info">
+        Após o envio a publicação ficará aguardando revisão e não poderá ser editada.<br><br>
+        Deseja continuar?
+      </p>
+    </div>
+    <div class="admin-modal__footer">
+      <button class="btn btn--outline btn--sm" data-modal-close="modal-enviar">
+        Cancelar
+      </button>
+      <button class="btn btn--primary btn--sm" id="btn-confirmar-envio">
+        Confirmar envio
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Confirmar exclusão -->
+<div class="admin-modal" id="modal-excluir" aria-hidden="true">
+  <div class="admin-modal__backdrop"></div>
+  <div class="admin-modal__box admin-modal__box--sm">
+    <div class="admin-modal__header">
+      <h3 class="admin-modal__title">Excluir rascunho</h3>
+      <button class="admin-modal__close" data-modal-close="modal-excluir">✕</button>
+    </div>
+    <div class="admin-modal__body">
+      <p class="admin-modal__info">
+        Tem certeza que deseja excluir o rascunho <strong id="excluir-titulo"></strong>?<br><br>
+        Esta ação não pode ser desfeita.
+      </p>
+    </div>
+    <div class="admin-modal__footer">
+      <button class="btn btn--outline btn--sm" data-modal-close="modal-excluir">Cancelar</button>
+      <button class="btn btn--red btn--sm" id="btn-confirmar-excluir">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>
