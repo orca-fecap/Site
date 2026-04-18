@@ -1,0 +1,258 @@
+/* =====================================================
+   ORCA - Gráficos Page Styles
+   ===================================================== */
+
+.ggraficos-page {
+  background: var(--bg);
+  min-height: 100vh;
+  padding: var(--space-20) 0;
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+/* Header Section */
+.graficos-header {
+  text-align: center;
+  margin-bottom: var(--space-16);
+}
+
+.graficos-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+  line-height: 1.2;
+}
+
+.graficos-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Stats Cards */
+.graficos-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+
+.stat-card {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+  color: var(--white);
+  padding: var(--space-8);
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(22, 34, 38, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--border);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(22, 34, 38, 0.25);
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Control Buttons */
+.graficos-controls {
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+
+.control-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.btn-chart {
+  background: var(--white);
+  color: var(--text-primary);
+  border: 2px solid var(--border);
+  padding: var(--space-3) var(--space-6);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 500;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-chart:hover {
+  background: var(--off-white);
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 103, 191, 0.15);
+}
+
+.btn-chart.active {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+
+/* Main Chart Section */
+.graficos-main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+.chart-wrapper {
+  background: var(--white);
+  border-radius: 12px;
+  padding: var(--space-8);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border);
+  min-height: 400px;
+  position: relative;
+}
+
+.chart-wrapper canvas {
+  max-height: 400px;
+  width: 100% !important;
+}
+
+/* Chart Info Panel */
+.chart-info {
+  background: var(--off-white);
+  border-left: 4px solid var(--blue);
+  padding: var(--space-6);
+  border-radius: 8px;
+}
+
+.chart-info h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.chart-info p {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  .graficos-main {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+  
+  .chart-wrapper {
+    min-height: 500px;
+  }
+  
+  .chart-wrapper canvas {
+    max-height: 500px;
+  }
+}
+
+@media (max-width: 767px) {
+  .graficos-stats {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-4);
+  }
+  
+  .control-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn-chart {
+    width: 100%;
+    max-width: 200px;
+  }
+  
+  .graficos-title {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+  }
+  
+  .graficos-subtitle {
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
+  
+  .stat-card {
+    padding: var(--space-6);
+  }
+  
+  .chart-wrapper {
+    padding: var(--space-4);
+  }
+  
+  .chart-info {
+    padding: var(--space-4);
+  }
+}
+
+/* Chart.js Custom Styles */
+canvas {
+  font-family: var(--font-body) !important;
+}
+
+/* Loading state */
+.chart-wrapper.loading::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Active state for navbar link */
+.navbar__link.active {
+  color: var(--blue) !important;
+  font-weight: 600;
+}

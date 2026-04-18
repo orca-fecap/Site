@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORCA - Gráficos</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/pages/graficos.css">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="topbar__inner">
+    <span class="topbar__left">Observatório de Reflexão, Crítica e Análise · FECAP</span>
+    <div class="topbar__right">
+      <div class="topbar__social">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter / X">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+      <div class="topbar__divider"></div>
+      <a href="/login" class="topbar__login">Área de Membros</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar" id="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo">
+      <span class="navbar__logo-text">ORCA</span>
+      <span class="navbar__logo-sub">Observatório de<br>Reflexão, Crítica e Análise</span>
+    </a>
+    <nav class="navbar__nav" aria-label="Navegação principal">
+      <a href="/" class="navbar__link">Home</a>
+      <div class="navbar__item">
+        <a href="/publicacoes.html" class="navbar__link">
+          Publicações
+          <svg class="navbar__dropdown-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg>
+        </a>
+        <div class="navbar__dropdown" role="menu">
+          <a href="/publicacoes.html" class="navbar__dropdown-link">Todas as Publicações</a>
+          <a href="#" class="navbar__dropdown-link">Análises</a>
+          <a href="#" class="navbar__dropdown-link">Artigos</a>
+          <a href="#" class="navbar__dropdown-link">Relatórios</a>
+        </div>
+      </div>
+      <a href="/membros.html" class="navbar__link">Membros</a>
+      <a href="/sobre-nos.html" class="navbar__link">Sobre Nós</a>
+      <a href="/graficos.html" class="navbar__link active">Gráficos</a>
+    </nav>
+    <button class="navbar__mobile-toggle" id="mobile-toggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== MAIN CONTENT ===================== -->
+<main class="graficos-page">
+  <div class="container">
+    <!-- Header Section -->
+    <section class="graficos-header">
+      <h1 class="graficos-title">Dashboard de Análises</h1>
+      <p class="graficos-subtitle">Visualização de dados e métricas do Observatório ORCA</p>
+    </section>
+
+    <!-- Stats Cards -->
+    <section class="graficos-stats">
+      <div class="stat-card">
+        <div class="stat-number">R$ 52.300</div>
+        <div class="stat-label">Total Arrecadado</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1.018</div>
+        <div class="stat-label">Total de Doações</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">68%</div>
+        <div class="stat-label">Metas Concluídas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Equipes Ativas</div>
+      </div>
+    </section>
+
+    <!-- Chart Controls -->
+    <section class="graficos-controls">
+      <div class="control-buttons">
+        <button class="btn-chart active" onclick="mostrarGrafico('linha')">Evolução Mensal</button>
+        <button class="btn-chart" onclick="mostrarGrafico('barras')">Comparação</button>
+        <button class="btn-chart" onclick="mostrarGrafico('pizza')">Distribuição</button>
+        <button class="btn-chart" onclick="mostrarGrafico('equipes')">Equipes</button>
+      </div>
+    </section>
+
+    <!-- Chart Container -->
+    <section class="graficos-main">
+      <div class="chart-wrapper">
+        <canvas id="meuGrafico"></canvas>
+      </div>
+      
+      <!-- Chart Info Panel -->
+      <div class="chart-info">
+        <h3 id="chart-title">Evolução Mensal</h3>
+        <p id="chart-description">Mostra a evolução mensal dos valores arrecadados versus as metas estabelecidas. Ideal para identificar tendências e padrões ao longo do tempo.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer__main">
+    <div class="footer__brand">
+      <div class="footer__logo">
+        <!-- LOGO FOOTER: substitua pelo <img> quando tiver o arquivo -->
+             <img src="assets/logos/3.svg" alt="ORCA" class="footer__logo-img">
+        <span class="footer__logo-sub">Observatório de<br>Reflexão, Crítica<br>e Análise</span>
+      </div>
+      <p class="footer__tagline">Produção acadêmica independente de alunos da FECAP. Análise rigorosa de temas relevantes para a sociedade brasileira.</p>
+      <a href="https://fecap.br" target="_blank" rel="noopener" class="footer__fecap">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h3v3M10 2L5.5 6.5M5 3H2v7h7V7"/></svg>
+        Fundação Escola de Comércio Álvares Penteado
+      </a>
+    </div>
+    <div>
+      <h4 class="footer__col-title">Navegação</h4>
+      <ul class="footer__links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/publicacoes">Publicações</a></li>
+        <li><a href="/membros">Membros</a></li>
+        <li><a href="/sobre-nos">Sobre Nós</a></li>
+        <li><a href="/graficos.html">Gráficos</a></li>
+        <li><a href="/login">Área de Membros</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer__col-title">Áreas Temáticas</h4>
+      <ul class="footer__links">
+        <li><a href="/publicacoes?area=Economia+e+Finanças">Economia e Finanças</a></li>
+        <li><a href="/publicacoes?area=Economia+Internacional+e+Relações+Exteriores">Economia Internacional</a></li>
+        <li><a href="/publicacoes?area=Saúde+Pública">Saúde Pública</a></li>
+        <li><a href="/publicacoes?area=Trabalho+e+Emprego">Trabalho e Emprego</a></li>
+        <li><a href="/publicacoes?area=Política%2C+Administração+Pública+e+Transparência">Política e Administração</a></li>
+        <li><a href="/publicacoes?area=Infraestrutura%2C+Transportes+e+Tecnologia">Infraestrutura e Tecnologia</a></li>
+        <li><a href="/publicacoes?area=Sociedade%2C+Consumo+e+Inovação">Sociedade e Consumo</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer__col-title">Redes Sociais</h4>
+      <div class="footer__social-grid">
+        <a href="#" class="footer__social-link" target="_blank" rel="noopener">
+          <span class="footer__social-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          </span>Instagram
+        </a>
+        <a href="#" class="footer__social-link" target="_blank" rel="noopener">
+          <span class="footer__social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </span>LinkedIn
+        </a>
+        <a href="#" class="footer__social-link" target="_blank" rel="noopener">
+          <span class="footer__social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </span>X (Twitter)
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__divider"></div>
+  <div class="footer__bottom">
+    <span class="footer__copy">© 2025 ORCA · Observatório de Reflexão, Crítica e Análise · FECAP</span>
+    <nav class="footer__bottom-links">
+      <a href="/sobre-nos">Estatuto</a>
+      <a href="/sobre-nos">Sobre</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="js/navbar.js"></script>
+<script>
+// Dados dos gráficos
+const dadosMensais = {
+    labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+    arrecadado: [2500, 3200, 2800, 4100, 3900, 4500, 4800, 5200, 4900, 5500, 5800, 6200],
+    metas: [3000, 3500, 3200, 3800, 4000, 4200, 4500, 4800, 5000, 5200, 5500, 6000]
+};
+
+const dadosDesempenho = {
+    labels: ['Metas Concluídas', 'Metas em Andamento', 'Metas não Iniciadas'],
+    valores: [68, 22, 10],
+    cores: ['#3b67bf', '#bfb7a8', '#bf4d34']
+};
+
+const dadosEquipes = {
+    labels: ['Equipe Alpha', 'Equipe Beta', 'Equipe Gamma', 'Equipe Delta', 'Equipe Epsilon'],
+    pontos: [850, 720, 930, 680, 890],
+    integrantes: [8, 6, 9, 7, 8]
+};
+
+let graficoAtual = null;
+
+function mostrarGrafico(tipo) {
+    // Remover gráfico anterior
+    if (graficoAtual) {
+        graficoAtual.destroy();
+    }
+
+    // Atualizar botões
+    document.querySelectorAll('.btn-chart').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    // Atualizar informações
+    const info = getInfo(tipo);
+    document.getElementById('chart-title').textContent = info.titulo;
+    document.getElementById('chart-description').textContent = info.descricao;
+
+    // Criar novo gráfico
+    const ctx = document.getElementById('meuGrafico').getContext('2d');
+    
+    switch(tipo) {
+        case 'linha':
+            graficoAtual = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dadosMensais.labels,
+                    datasets: [{
+                        label: 'Valor Arrecadado',
+                        data: dadosMensais.arrecadado,
+                        borderColor: '#3b67bf',
+                        backgroundColor: 'rgba(59, 103, 191, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4
+                    }, {
+                        label: 'Meta',
+                        data: dadosMensais.metas,
+                        borderColor: '#bfb7a8',
+                        backgroundColor: 'rgba(191, 183, 168, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#162226',
+                                font: {
+                                    family: 'Work Sans'
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { color: '#6b7a7e' },
+                            grid: { color: '#ddd8cf' }
+                        },
+                        x: {
+                            ticks: { color: '#6b7a7e' },
+                            grid: { color: '#ddd8cf' }
+                        }
+                    }
+                }
+            });
+            break;
+
+        case 'barras':
+            graficoAtual = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dadosMensais.labels,
+                    datasets: [{
+                        label: 'Valor Arrecadado',
+                        data: dadosMensais.arrecadado,
+                        backgroundColor: '#3b67bf',
+                        borderWidth: 0
+                    }, {
+                        label: 'Meta',
+                        data: dadosMensais.metas,
+                        backgroundColor: '#bfb7a8',
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#162226',
+                                font: {
+                                    family: 'Work Sans'
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { color: '#6b7a7e' },
+                            grid: { color: '#ddd8cf' }
+                        },
+                        x: {
+                            ticks: { color: '#6b7a7e' },
+                            grid: { color: '#ddd8cf' }
+                        }
+                    }
+                }
+            });
+            break;
+
+        case 'pizza':
+            graficoAtual = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: dadosDesempenho.labels,
+                    datasets: [{
+                        data: dadosDesempenho.valores,
+                        backgroundColor: dadosDesempenho.cores,
+                        borderWidth: 2,
+                        borderColor: '#f2f2f2'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                color: '#162226',
+                                font: {
+                                    family: 'Work Sans'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            break;
+
+        case 'equipes':
+            graficoAtual = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dadosEquipes.labels,
+                    datasets: [{
+                        label: 'Pontos',
+                        data: dadosEquipes.pontos,
+                        backgroundColor: '#3b67bf',
+                        borderWidth: 0
+                    }, {
+                        label: 'Integrantes',
+                        data: dadosEquipes.integrantes,
+                        backgroundColor: '#bfb7a8',
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#162226',
+                                font: {
+                                    family: 'Work Sans'
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#6b7a7e' },
+                            grid: { color: '#ddd8cf' }
+                        },
+                        y: {
+                            ticks: { color: '#6b7a7e' },
+                            grid: { color: '#ddd8cf' }
+                        }
+                    }
+                }
+            });
+            break;
+    }
+}
+
+function getInfo(tipo) {
+    switch(tipo) {
+        case 'linha':
+            return {
+                titulo: 'Evolução Mensal',
+                descricao: 'Mostra a evolução mensal dos valores arrecadados versus as metas estabelecidas. Ideal para identificar tendências e padrões ao longo do tempo.'
+            };
+        case 'barras':
+            return {
+                titulo: 'Comparação Mensal',
+                descricao: 'Compara visualmente os valores arrecadados e as metas mês a mês. Perfeito para comparações diretas e identificação de meses com melhor desempenho.'
+            };
+        case 'pizza':
+            return {
+                titulo: 'Distribuição de Metas',
+                descricao: 'Distribuição percentual do status das metas. Mostra rapidamente a proporção de metas concluídas, em andamento e não iniciadas.'
+            };
+        case 'equipes':
+            return {
+                titulo: 'Desempenho das Equipes',
+                descricao: 'Compara o desempenho das diferentes equipes em pontos e número de integrantes. Ajuda a identificar as equipes mais produtivas.'
+            };
+        default:
+            return { titulo: '', descricao: '' };
+    }
+}
+
+// Inicializar com o gráfico de linhas
+window.onload = function() {
+    mostrarGrafico('linha');
+};
+</script>
+
+</body>
+</html>

@@ -3,7 +3,6 @@ require('dotenv').config();
 const express     = require('express');
 const session     = require('express-session');
 const path        = require('path');
-const SQLiteStore = require('connect-sqlite3')(session);
 const { getDb }   = require('./config/db');
 
 const app  = express();
@@ -21,10 +20,6 @@ if (process.env.NODE_ENV === 'production') {
 // ─── Sessões ──────────────────────────────────────────────────────────────────
 
 app.use(session({
-  store: new SQLiteStore({
-    db: 'sessions.db',
-    dir: path.join(__dirname, '../database'),
-  }),
   secret: process.env.SESSION_SECRET || 'dev-secret-troque-em-producao',
   resave: false,
   saveUninitialized: false,
